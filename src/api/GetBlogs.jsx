@@ -7,11 +7,9 @@ const api = axios.create({
 
 export const ApiFetch = async() => {
     const respons = await api.get('/blogs')
-    console.log(respons)
     return respons.data
 }
 export const GetSingleBlog = async(id) => {
     const respons = await api.get(`/blogs/${id}`)
-    console.log(respons)
     return respons.data
 }

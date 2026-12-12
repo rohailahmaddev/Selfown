@@ -1,56 +1,38 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from "./App";
-import { Home } from "./pages/Home";
-import { About } from "./pages/About";
-import { Services } from "./pages/Services";
-import { Resumes } from "./pages/Resume";
-import { ProjectsPage } from "./pages/Projects";
-import { Blogs } from "./pages/Blogs";
-import { Contact } from "./pages/Contact";
-import { BlogDetail } from "./pages/BlogDetail";
 import { ContextProvider } from "./context/Store";
+import { Loader } from "./components/ui/Loader";
 
-export const Router = () => {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element:<ContextProvider>  <App /> </ContextProvider>,
-      children: [
-        {
-          index: true,
-          element: <Home />,
-        },
-        {
-          path: "/about",
-          element: <About />,
-        },
-        {
-          path: "/services",
-          element: <Services />,
-        },
-        {
-          path: "/resume",
-          element: <Resumes />,
-        },
-        {
-          path: "/projects",
-          element: <ProjectsPage />,
-        },
-        {
-          path: "/blogs",
-          element: <Blogs />,
-        },
-        {
-          path: "/blogs/:id",
-          element: <BlogDetail />,
-        },
-        {
-          path: "/contact",
-          element: <Contact />,
-        },
-      ],
-    },
-  ]);
+const page = (name) => lazy(() => import(`./pages/${name}.jsx`).then((m) => ({ default: m[name] })));
+const Home = page("Home");
+const About = page("About");
+const Services = page("Services");
+const Resume = page("Resume");
+const ProjectsPage = page("Projects");
+const Blogs = page("Blogs");
+const BlogDetail = page("BlogDetail");
+const Contact = page("Contact");
+const NotFound = page("NotFound");
 
-  return  <RouterProvider router={router} /> ;
-};
+const wrap = (el) => <Suspense fallback={<Loader />}>{el}</Suspense>;
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <ContextProvider><App /></ContextProvider>,
+    children: [
+      { index: true, element: wrap(<Home />) },
+      { path: "about", element: wrap(<About />) },
+      { path: "services", element: wrap(<Services />) },
+      { path: "resume", element: wrap(<Resume />) },
+      { path: "projects", element: wrap(<ProjectsPage />) },
+      { path: "blogs", element: wrap(<Blogs />) },
+      { path: "blogs/:id", element: wrap(<BlogDetail />) },
+      { path: "contact", element: wrap(<Contact />) },
+      { path: "*", element: wrap(<NotFound />) },
+    ],
+  },
+]);
+
+export const Router = () => <RouterProvider router={router} />;

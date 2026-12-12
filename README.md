@@ -1,16 +1,49 @@
-# React + Vite
+# Rohail Ahmad — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio site positioned for white-label partnerships with digital agencies.
+Stack: React 19, Vite, Tailwind CSS 4, React Router, Framer Motion.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env   # fill in VITE_API_URL for the /blogs pages; VITE_FORM_ENDPOINT is optional
+npm run dev            # development
+npm run build          # production build in dist/
+```
 
-## React Compiler
+## Where to edit things
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| What | File |
+| --- | --- |
+| Email, phone, WhatsApp, LinkedIn, GitHub, CV link | `src/data/site.js` |
+| Projects (status, implemented / in progress, stack, GitHub and demo links) | `src/data/projects.js` |
+| Project screenshots | drop `.png/.jpg/.webp` files into `src/assets/projects/rblogs/` or `src/assets/projects/eclass/`; they show up automatically |
+| Hero animated phrases | `src/components/sections/HeroSkillAnimation.jsx` |
+| Agency partnership section | `src/components/sections/Partnership.jsx` |
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  api/                 blog API calls
+  assets/{icons,images,projects}
+  components/
+    layout/            NavBar, Footer, PageLayout, dividers
+    sections/          page sections (Hero, Partnership, Projects, Contact, ...)
+    ui/                small reusable pieces (Loader, Avatar, SectionHeading, Accordion)
+  context/             loading state
+  data/                site.js, projects.js
+  pages/               one file per route
+```
+
+## Before going live
+
+1. Add your own CV as `public/Rohail-Ahmad-CV.pdf` and set `cvUrl` in `src/data/site.js` (the button stays hidden until then).
+2. Add real screenshots, plus `repo` / `demo` links in `src/data/projects.js` once they are public and working.
+3. Set `VITE_FORM_ENDPOINT` (Formspree or Web3Forms) so the contact form sends directly. Without it the form opens the visitor's email app.
+4. Confirm the WhatsApp number in `src/data/site.js`.
+
+`vercel.json` already contains the SPA rewrite needed for deep links on Vercel. On Firebase Hosting, add the equivalent rewrite to `firebase.json`.
+
+See `docs/CLIENT-ACQUISITION-PLAYBOOK.md` for the outreach plan.
